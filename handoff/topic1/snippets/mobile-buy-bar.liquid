@@ -1,0 +1,30 @@
+{%- comment -%}
+  Sticky buy bar for phones. Renders inside main-product.
+  Accepts: product, section_id, unit_label (e.g. "/ pack of 5")
+{%- endcomment -%}
+{%- if product.has_only_default_variant == false -%}
+  <mobile-buy-bar
+    class="mobile-buy-bar"
+    data-section="{{ section_id }}"
+    data-prompt="{{ 'products.product.mobile_buy_bar.prompt' | t | escape }}"
+    data-choose="{{ 'products.product.mobile_buy_bar.choose' | t | escape }}"
+    data-change="{{ 'products.product.mobile_buy_bar.change' | t | escape }}"
+    data-add="{{ 'products.product.add_to_cart' | t | escape }}"
+  >
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 120 | image_tag: class: 'mobile-buy-bar__image', alt: '', width: 44, height: 44, loading: 'lazy' }}
+    {%- endif -%}
+    <div class="mobile-buy-bar__text">
+      <div class="mobile-buy-bar__price">
+        <span data-bar-price>{{ product.selected_or_first_available_variant.price | money }}</span>
+        {%- if unit_label != blank %} <span class="mobile-buy-bar__unit">{{ unit_label | escape }}</span>{%- endif -%}
+      </div>
+      <div class="mobile-buy-bar__status" data-bar-status aria-live="polite">
+        {{- 'products.product.mobile_buy_bar.prompt' | t -}}
+      </div>
+    </div>
+    <button type="button" class="mobile-buy-bar__button" data-bar-button>
+      {{- 'products.product.mobile_buy_bar.choose' | t -}}
+    </button>
+  </mobile-buy-bar>
+{%- endif -%}

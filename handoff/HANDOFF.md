@@ -36,3 +36,16 @@ Content: 16 next blog post (recommended: "Zirconia vs Stainless Steel vs Colored
 Security: 18 phishing email from admins-myshopifiy.com (Nov 23) — don't click
 
 Rule (CLAUDE.md): never send email without explicit approval of the exact final text.
+
+## Update (session 2, Dec 6): topic 1 code ready, NOT yet in the theme
+Shopify connector needed re-sign-in, so nothing was written to the theme. Prepared files in handoff/topic1/:
+- assets/mobile-buy-bar.css, assets/mobile-buy-bar.js, snippets/mobile-buy-bar.liquid
+- preview.js: Playwright script that injects them into the live Unicorn page (iPhone 13) and screenshots each state.
+Verified there: blind tap scrolls to selectors and adds nothing; after picking, the bar reads "B-54 · Size 3 · Change" / "Add to cart";
+bar hides when the real button is on screen; nothing shows on desktop. A ?variant= link counts as already picked.
+Still to do in theme: render snippet + load CSS/JS in sections/main-product.liquid; description block gets
+id="ProductDescription-{{ section.id }}", class product__description--collapsible and a toggle button
+(class product__description-toggle, aria-controls, data-more/data-less from t); add locale keys
+products.product.mobile_buy_bar.{prompt,choose,change} and products.product.description_read_more / description_read_less;
+"/ pack of 5" as a section setting (check kits don't share the refill template). Then screenshot, commit, and do not publish.
+Buy it now mockup sent (white, gold outline, dark gold text for contrast); waiting on owner's decision.

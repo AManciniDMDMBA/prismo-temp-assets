@@ -1,0 +1,119 @@
+/* Mobile product page: gold Add to cart, sticky buy bar, collapsible description. Desktop unchanged. */
+mobile-buy-bar { display: none; }
+
+@media screen and (max-width: 749px) {
+  .product-form__submit {
+    --color-button: 212, 144, 10;
+    --color-button-text: 255, 255, 255;
+    background: linear-gradient(135deg, #d4900a, #e8a500);
+    color: #fff;
+    border: 0;
+    border-radius: 5rem;
+    font-weight: 600;
+    box-shadow: 0 0.4rem 1.4rem rgba(0, 0, 0, 0.12);
+  }
+  .product-form__submit::before,
+  .product-form__submit::after {
+    box-shadow: none;
+    border-radius: 5rem;
+  }
+  .product-form__submit:not([disabled]):hover::after { box-shadow: none; }
+
+  mobile-buy-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.2rem calc(1rem + env(safe-area-inset-bottom));
+    background: rgb(var(--color-background));
+    border-top: 0.1rem solid rgba(var(--color-foreground), 0.08);
+    box-shadow: 0 -0.6rem 2rem rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease;
+  }
+  mobile-buy-bar.mobile-buy-bar--hidden { transform: translateY(110%); }
+  body:has(mobile-buy-bar) { padding-bottom: 7.6rem; }
+
+  .mobile-buy-bar__image {
+    flex: none;
+    width: 4.4rem;
+    height: 4.4rem;
+    object-fit: cover;
+    border-radius: 0.8rem;
+    border: 0.1rem solid rgba(var(--color-foreground), 0.08);
+  }
+  .mobile-buy-bar__text { flex: 1; min-width: 0; line-height: 1.25; }
+  .mobile-buy-bar__price { font-weight: 700; font-size: 1.6rem; color: rgb(var(--color-foreground)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mobile-buy-bar__unit { font-weight: 400; font-size: 1.2rem; color: rgba(var(--color-foreground), 0.6); }
+  .mobile-buy-bar__status {
+    font-size: 1.25rem;
+    color: rgba(var(--color-foreground), 0.7);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-buy-bar__change {
+    font: inherit;
+    color: #6b2fbf;
+    background: none;
+    border: 0;
+    padding: 0;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .mobile-buy-bar__button {
+    flex: none;
+    min-height: 4.4rem;
+    padding: 1.2rem 1.4rem;
+    border: 0;
+    border-radius: 5rem;
+    background: linear-gradient(135deg, #d4900a, #e8a500);
+    color: #fff;
+    font: 600 1.4rem var(--font-body-family);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .mobile-buy-bar__button[disabled] { opacity: 0.5; cursor: not-allowed; }
+  .mobile-buy-bar__button:focus-visible,
+  .mobile-buy-bar__change:focus-visible { outline: 0.2rem solid rgb(var(--color-foreground)); outline-offset: 0.3rem; }
+
+  .product__description--collapsible.is-collapsed {
+    max-height: 8.4em;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 0;
+  }
+  .product__description--collapsible.is-collapsed::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3.2em;
+    background: linear-gradient(rgba(var(--color-background), 0), rgb(var(--color-background)));
+    pointer-events: none;
+  }
+  .product__description-toggle {
+    display: inline-block;
+    margin: 0.8rem 0 1.6rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: 600 1.5rem var(--font-body-family);
+    color: #6b2fbf;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .product__description-toggle[hidden] { display: none; }
+}
+
+@media screen and (min-width: 750px) {
+  .product__description-toggle { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  mobile-buy-bar { transition: none; }
+}
