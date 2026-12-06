@@ -36,3 +36,18 @@ Content: 16 next blog post (recommended: "Zirconia vs Stainless Steel vs Colored
 Security: 18 phishing email from admins-myshopifiy.com (Nov 23) — don't click
 
 Rule (CLAUDE.md): never send email without explicit approval of the exact final text.
+
+## Update (end of first session): refined plan and order of work
+Owner's original three asks: (a) act on the Shopify tips email, (b) act on the Google SEO / Merchant Center emails, (c) one more blog post (agree theme + picture first).
+
+Suggested order, quickest payoff first:
+1. Topic 1, mobile product page (approved design above). Also add the sticky bar to the Intro Kit and Pro Kit pages; they have only a Kit Color choice, so the bar can say "Add to cart" straight away.
+2. Topics 7 + 9 together: inspect the "." option values on the refill products and the Merchant Center disapprovals (29 not approved, 658 limited). Report what is wrong before changing any product data; ask the owner first.
+3. Topics 3 + 4 together: quantity selector with quick amounts on refill pages, and automatic discounts (tiered volume, and two-color). Needs the owner's discount levels.
+4. Topic 2: size chart block on refill pages, linked to the sizing guide post.
+5. Topic 16: blog post. Recommended theme "Zirconia vs Stainless Steel vs Colored SSC"; hero = side-by-side product photo. Owner has not confirmed theme or picture yet: ask.
+6. Topics 5 + 17: EU and UK markets, plus an international shipping / customs page.
+7. Topics 11-15 as cleanup.
+
+Connector notes: in the first session the Shopify connector could read store data but refused theme tools ("requires additional permissions"); after the owner reconnected it, the session's sign-in was revoked. First thing in a new session: run a harmless theme_bash `ls` on the live theme. If it is refused, tell the owner at once which permission is missing rather than retrying.
+The owner's computer "Blue-Lenovo" (folder Documents) is in the Remote Control list but was not offered to cloud sessions.
