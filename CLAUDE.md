@@ -7,3 +7,8 @@
 - Before asking for approval, show the complete final text in the chat (not just a link), including recipients and subject.
 - If the user is still reviewing, editing, or debating a draft, do not send. Do not infer approval from urgency or general instructions like "let's get it out". When in doubt, ask.
 - Approval covers only the version that was shown. Any later change needs fresh approval.
+
+## Email content: never include a phone number
+
+- Never put a phone number in any email or outbound message: no company phone, no signature phone, nothing.
+- Do not add the line "If you have any questions, just reply to this email" (or similar) to emails.
